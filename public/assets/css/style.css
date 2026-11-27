@@ -1,0 +1,322 @@
+
+body {
+    background-color: lightslategray;   
+}
+
+a{
+    text-decoration: none;
+    color: black
+}
+
+img{
+    max-width: 100%;
+    display: block;
+}
+
+/* Header*/
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: space-between;
+    margin-bottom: 0;
+}
+header h1{
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 10px;
+    padding: 5px;
+    font-family: 'Trebuchet MS', sans-serif;
+    margin : 15px;
+    background-color: white;
+    border: 5px solid lightblue;
+    width: 180px;
+    border-radius: 8px;
+}
+
+.borda-carrossel{
+    border: 5px solid lightblue;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.horizontal {
+
+  display: flex;
+  list-style: none;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  margin-right: 30px;
+  margin-top: 1px;
+}
+
+.horizontal li:first-child {
+    
+   margin-bottom: 20px;
+   margin-top: 10px;
+   margin-right: 20px;
+   background-color: white;
+   border: 5px solid lightblue;
+   padding: 5px 5px; 
+   border-radius: 8px;
+   display: flex;
+   align-items: center;
+   gap: 8px;   
+}
+
+.horizontal li:nth-child(2) {
+   
+   margin-left: auto;
+   background-color: white;
+   border: 5px solid lightblue;
+   padding: 5px 10px;
+   border-radius: 8px;
+   font-family: 'Trebuchet MS', sans-serif;
+   font-size: 20px;
+
+}
+
+.horizontal li:nth-child(3) {
+   background-color: white;
+   border: 5px solid lightblue;
+   padding: 5px 10px;
+   border-radius: 8px;
+   font-family: 'Trebuchet MS', sans-serif;
+   font-size: 20px;
+}
+
+
+/* Main*/
+
+.destaques{
+    width: 120px;
+}
+.secao{
+    margin-bottom: 10px;
+    flex : 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.quero-fazer {
+   padding: 5px;
+   font-family: 'Trebuchet MS', sans-serif;
+   font-size: 20px;
+   margin-bottom: 10px;
+   background-color: white;
+   border: 5px solid lightblue;
+   width: 140px;
+   border-radius: 8px;
+   margin-top: 20px;
+
+}
+
+.caixa-principal h4 {
+   padding: 5px;
+   font-family: 'Trebuchet MS', sans-serif;
+   font-size: 20px;
+   margin-bottom: 10px;
+   margin-top: 5px;
+   background-color: white;
+   border: 5px solid lightblue;
+   width: 120px;
+   border-radius: 8px;
+}
+
+.cards {
+  max-width: 100%;
+}
+
+.caixa-receitas,.caixa-restaurantes {
+  width: 100%; 
+  height: auto;
+  background-color: lightblue;
+  border-radius: 8px;
+  padding: 10px;
+ }
+
+ .tipo, .endereço, .descricao{
+    font-size: 13px;
+}
+
+.caixa-receitas img,.caixa-restaurantes img {
+  border-radius: 8px;
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.caixa-receitas h3, .caixa-receitas p, .caixa-restaurantes h3, .caixa-restaurantes p {
+  margin: 4px 0; 
+}
+
+
+/* Aba lateral */
+
+/* Menu mobile */
+    #menuToggle{
+        display: none;
+    }
+
+    .menu-icon{
+        display: none;
+    }
+/* Menu mobile */
+
+aside{
+    width: 200px;   
+}
+
+.caixa-menu ul{
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    gap: 50px;
+    padding: 0;
+    margin: 0;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 20px;
+    margin-top: 20px;
+    background-color: white;
+    width: 180px;
+    height: 590px;
+    border-radius: 8px;
+    border: 10px solid lightblue;
+
+}
+
+.caixa-principal {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 15px;
+    margin-top: 0;
+}
+
+.caixa-menu li:first-child {
+    margin-top: 20px;
+
+}
+
+.caixa-principal li{
+    margin-left: 20px;
+}
+
+.footer{
+    background-color: #727272 ;
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+
+}
+
+.container-fluid{
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+ @media screen and (max-width: 768px){
+
+
+    .horizontal, article:nth-child(5){
+
+        display: none;
+    }   
+
+    .carousel{
+        display: none;
+    }
+
+    aside{
+        width: 0;
+        margin: 0;
+        padding: 0;
+
+    }
+    .cards article {
+        padding-left: 2px ;
+        padding-right: 2px ;
+    }
+
+    .caixa-receitas, .caixa-restaurantes {
+        padding: 6px ;
+    }
+
+
+    /* menu mobile */
+
+    .caixa-menu ul{
+    
+        display:flex;
+        position: fixed;
+        flex-wrap: wrap;
+        align-content: center;
+        justify-content: center;
+        top: 0;
+        left: 0px;
+        width: 0%;
+        height: 100%;
+        border: 0;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.7) ;
+        gap: 0;
+        margin-top: 0;
+        border-radius: 0;
+
+        transition: width 0.3s;
+        -webkit-transition: width 0.3s;
+        -moz-transition: width 0.3s;
+        -ms-transition: width 0.3s;
+        -o-transition: width 0.3s;
+    }
+
+    .caixa-menu li{
+
+        display: block;
+        width: 100%;
+        margin-left: 0px;
+        margin-bottom: 20px;
+    }
+
+    .caixa-menu li a{
+
+        display: block;
+        color:white;
+        text-align: center;
+        width: 100%;
+    }
+
+    .menu-icon{
+
+        display: block;
+        color: black;
+        width: 50px;
+        height: inherit;
+        position: absolute;
+        top: 20px;
+        right: 0;
+        z-index: 9999;
+    
+    }
+
+    .menu-icon i{
+
+        font-size: 1.7em;
+    }
+
+
+    #menuToggle:checked ~ aside .caixa-menu ul{
+
+        width: 100%;
+    }
+
+    /* menu mobile */
+} 

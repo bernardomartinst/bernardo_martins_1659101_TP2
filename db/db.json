@@ -1,0 +1,464 @@
+{
+  "usuarios": [
+    {
+      "id": "187cb7e5-e097-4224-8bc7-b610c855e2b1",
+      "login": "admin",
+      "senha": "123",
+      "nome": "Administrador do Sistema",
+      "email": "admin@abc.com",
+      "admin": true
+    },
+    {
+      "id": "ec37c83d-4b7f-458d-9e10-3fda7d37cd3e",
+      "login": "user",
+      "senha": "123",
+      "nome": "Usuario Comum",
+      "email": "user@abc.com",
+      "admin": false
+    },
+    {
+      "id": "50772326-69ab-473f-a59b-cf72d70d9434",
+      "login": "martins",
+      "senha": "Bmtakahashi1203",
+      "nome": "Bernardo Martins Takahashi Arruda",
+      "email": "bernardo.martins@yahoo.com",
+      "admin": true
+    }
+  ],
+  "restaurantes": [
+    {
+      "id": "1",
+      "titulo": "Pipa! Cozinha Boêmia",
+      "descricaoCurta": "Um bar de petiscos incrível no Santo Antônio com clima super aconchegante.",
+      "descricaoCompleta": "Localizado na charmosa rua Teixeira de Freitas, o Pipa! oferece uma experiência única de culinária de boteco criativa, com ótimo atendimento e cerveja sempre trincando.",
+      "categoria": "Bar de Petisco",
+      "preco": "R$ 60 - R$ 120",
+      "tags": [
+        "Petiscos",
+        "Cerveja Gelada",
+        "Música Ao Vivo",
+        "Boteco"
+      ],
+      "destaque": true,
+      "imagem": "/public/assets/imagens/pipa.jpeg",
+      "endereco": "Rua Teixeira de Freitas, 123 - Santo Antônio, Belo Horizonte - MG"
+    },
+    {
+      "id": "2",
+      "titulo": "Sal 15",
+      "descricaoCurta": "Hamburgueria artesanal imperdível localizada no coração do Prado.",
+      "descricaoCompleta": "Ambiente moderno e urbano, especializado em hambúrgueres artesanais feitos na brasa com blends exclusivos de carne e molhos da casa.",
+      "categoria": "Hamburgueria",
+      "preco": "R$ 40 - R$ 80",
+      "tags": [
+        "Hambúrguer",
+        "Artesanal",
+        "Batata Rústica",
+        "Prado"
+      ],
+      "destaque": true,
+      "imagem": "/public/assets/imagens/sal15.jpeg",
+      "endereco": "Rua da Paz, 456 - Prado, Belo Horizonte - MG"
+    },
+    {
+      "id": "3",
+      "titulo": "Cantina da Esquina",
+      "descricaoCurta": "Tradição italiana com massas frescas e receitas de família.",
+      "descricaoCompleta": "Um pedacinho da Itália bem no centro da cidade. Salão acolhedor ideal para jantares em família e comemorações especiais.",
+      "categoria": "Italiano",
+      "preco": "R$ 80 - R$ 150",
+      "tags": [
+        "Massa Fresca",
+        "Vinho",
+        "Jantar Romântico",
+        "Italiano"
+      ],
+      "destaque": false,
+      "imagem": "https://picsum.photos/id/488/400/300",
+      "endereco": "Rua da Bahia, 1000 - Centro, Belo Horizonte - MG"
+    },
+    {
+      "id": "4",
+      "titulo": "Café Pão de Mel",
+      "descricaoCurta": "Cafeteria aconchegante com bolos caseiros e cafés especiais.",
+      "descricaoCompleta": "O lugar perfeito para relaxar à tarde, ler um bom livro ou encontrar amigos para um café acompanhado de quitutes fresquinhos.",
+      "categoria": "Cafeteria",
+      "preco": "R$ 20 - R$ 50",
+      "tags": [
+        "Café",
+        "Bolo Caseiro",
+        "Café da Manhã",
+        "Tarde"
+      ],
+      "destaque": false,
+      "imagem": "https://picsum.photos/id/431/400/300",
+      "endereco": "Rua Alagoas, 500 - Funcionários, Belo Horizonte - MG"
+    },
+    {
+      "id": "5",
+      "titulo": "Boteco do Zé",
+      "descricaoCurta": "Boteco tradicional de calçada com petiscos clássicos e cerveja gelada.",
+      "descricaoCompleta": "Famoso pela hospitalidade e pelo melhor fígado com jiló da região. Um ponto de encontro boêmio indispensável.",
+      "categoria": "Boteco",
+      "preco": "R$ 30 - R$ 70",
+      "tags": [
+        "Fígado com Jiló",
+        "Boteco",
+        "Cerveja 600ml",
+        "Tradição"
+      ],
+      "destaque": false,
+      "imagem": "https://picsum.photos/id/429/400/300",
+      "endereco": "Av. Contorno, 1500 - Floresta, Belo Horizonte - MG"
+    }
+  ],
+  "receitas": [
+    {
+      "id": "101",
+      "titulo": "Massa Carbonara",
+      "descricaoCurta": "Receita clássica com guanciale, queijo pecorino e gemas frescas.",
+      "descricaoCompleta": "A verdadeira carbonara não leva creme de leite. O segredo da cremosidade está na emulsão perfeita do queijo pecorino ralado fino com a água do cozimento da massa e as gemas.",
+      "categoria": "Prato Principal",
+      "preco": "R$ 35 (Custo estimado)",
+      "tags": [
+        "Massa",
+        "Italiana",
+        "Rápido",
+        "Jantar"
+      ],
+      "destaque": true,
+      "imagem": "https://picsum.photos/id/488/400/300",
+      "tempoPreparo": "30 minutos",
+      "rendimento": "2 porções",
+      "dificuldade": "Média"
+    },
+    {
+      "id": "102",
+      "titulo": "Risoto de Cogumelos",
+      "descricaoCurta": "Risoto cremoso com mix de cogumelos frescos e vinho branco.",
+      "descricaoCompleta": "Preparado com arroz arbório, caldo vegetal caseiro e finalizado com manteiga e parmesão para obter uma textura perfeitamente cremosa.",
+      "categoria": "Prato Principal",
+      "preco": "R$ 50 (Custo estimado)",
+      "tags": [
+        "Risoto",
+        "Cogumelos",
+        "Gourmet",
+        "Vegetariano"
+      ],
+      "destaque": false,
+      "imagem": "https://picsum.photos/id/292/400/300",
+      "tempoPreparo": "45 minutos",
+      "rendimento": "4 porções",
+      "dificuldade": "Avançada"
+    },
+    {
+      "id": "103",
+      "titulo": "Torta de Maçã",
+      "descricaoCurta": "Massa amanteigada com recheio de maçãs caramelizadas e canela.",
+      "descricaoCompleta": "Uma sobremesa reconfortante e aromática. As fatias de maçã são levemente cozidas com açúcar mascavo e canela antes de irem ao forno na massa podre.",
+      "categoria": "Sobremesa",
+      "preco": "R$ 25 (Custo estimado)",
+      "tags": [
+        "Doce",
+        "Maçã",
+        "Sobremesa",
+        "Forno"
+      ],
+      "destaque": false,
+      "imagem": "https://picsum.photos/id/1080/400/300",
+      "tempoPreparo": "60 minutos",
+      "rendimento": "8 fatias",
+      "dificuldade": "Fácil"
+    },
+    {
+      "id": "104",
+      "titulo": "Salada Caesar",
+      "descricaoCurta": "Alface romana crocante, croutons temperados e molho caesar especial.",
+      "descricaoCompleta": "Leve, refrescante e cheia de texturas. O molho leva anchovas, alho, mostarda dijon e azeite, garantindo um sabor marcante.",
+      "categoria": "Entrada / Leve",
+      "preco": "R$ 20 (Custo estimado)",
+      "tags": [
+        "Salada",
+        "Leve",
+        "Entrada",
+        "Saudável"
+      ],
+      "destaque": false,
+      "imagem": "https://picsum.photos/id/429/400/300",
+      "tempoPreparo": "15 minutos",
+      "rendimento": "2 porções",
+      "dificuldade": "Fácil"
+    },
+    {
+      "id": "105",
+      "titulo": "Panqueca Americana",
+      "descricaoCurta": "Fofinhas e douradas, perfeitas para acompanhar com mel ou frutas.",
+      "descricaoCompleta": "A rainha do café da manhã americano. Massa leve batida com um toque de essência de baunilha e fermento para garantir a altura ideal.",
+      "categoria": "Café da Manhã",
+      "preco": "R$ 15 (Custo estimado)",
+      "tags": [
+        "Café da Manhã",
+        "Doce",
+        "Fácil",
+        "Rápido"
+      ],
+      "destaque": true,
+      "imagem": "https://picsum.photos/id/312/400/300",
+      "tempoPreparo": "20 minutos",
+      "rendimento": "4 porções",
+      "dificuldade": "Fácil"
+    }
+  ],
+  "categorias": [
+    {
+      "id": "1",
+      "nome": "Bar de Petisco"
+    },
+    {
+      "id": "2",
+      "nome": "Hamburgueria"
+    },
+    {
+      "id": "3",
+      "nome": "Italiano"
+    },
+    {
+      "id": "4",
+      "nome": "Cafeteria"
+    },
+    {
+      "id": "5",
+      "nome": "Boteco"
+    }
+  ],
+  "pratosRestaurantes": [
+    {
+      "id": "1",
+      "restauranteId": 1,
+      "nome": "Bolinho de Arroz com Queijo",
+      "descricao": "Crocante por fora, cremoso por dentro.",
+      "imagem": "https://picsum.photos/id/292/400/300"
+    },
+    {
+      "id": "2",
+      "restauranteId": 1,
+      "nome": "Isca de Tilápia Frita",
+      "descricao": "Acompanha molho tártaro.",
+      "imagem": "https://picsum.photos/id/225/400/300"
+    },
+    {
+      "id": "3",
+      "restauranteId": 1,
+      "nome": "Dadinhos de Tapioca",
+      "descricao": "Servidos com geleia de pimenta.",
+      "imagem": "https://picsum.photos/id/493/400/300"
+    },
+    {
+      "id": "4",
+      "restauranteId": 2,
+      "nome": "Burger Bacon Smash",
+      "descricao": "Dois smash burgers, cheddar duplo e bacon.",
+      "imagem": "https://picsum.photos/id/312/400/300"
+    },
+    {
+      "id": "5",
+      "restauranteId": 2,
+      "nome": "Burger Gorgonzola Crispy",
+      "descricao": "Blend bovino, creme de gorgonzola e cebola.",
+      "imagem": "https://picsum.photos/id/365/400/300"
+    },
+    {
+      "id": "6",
+      "restauranteId": 2,
+      "nome": "Batata Rústica",
+      "descricao": "Temperada com ervas finas.",
+      "imagem": "https://picsum.photos/id/488/400/300"
+    },
+    {
+      "id": "7",
+      "restauranteId": 3,
+      "nome": "Spaghetti Carbonara",
+      "descricao": "Massa fresca artesanal com guanciale.",
+      "imagem": "https://picsum.photos/id/488/400/300"
+    },
+    {
+      "id": "8",
+      "restauranteId": 3,
+      "nome": "Ravioli de Abóbora",
+      "descricao": "Ao molho de manteiga e sálvia.",
+      "imagem": "https://picsum.photos/id/292/400/300"
+    },
+    {
+      "id": "9",
+      "restauranteId": 3,
+      "nome": "Tiramisu Clássico",
+      "descricao": "Sobremesa tradicional italiana.",
+      "imagem": "https://picsum.photos/id/431/400/300"
+    },
+    {
+      "id": "10",
+      "restauranteId": 4,
+      "nome": "Bolo de Cenoura",
+      "descricao": "Com cobertura de chocolate belga.",
+      "imagem": "https://picsum.photos/id/1080/400/300"
+    },
+    {
+      "id": "11",
+      "restauranteId": 4,
+      "nome": "Cappuccino Cremoso",
+      "descricao": "Com leite vaporizado e canela.",
+      "imagem": "https://picsum.photos/id/431/400/300"
+    },
+    {
+      "id": "12",
+      "restauranteId": 4,
+      "nome": "Pão de Queijo",
+      "descricao": "Feito com queijo minas curado.",
+      "imagem": "https://picsum.photos/id/292/400/300"
+    },
+    {
+      "id": "13",
+      "restauranteId": 5,
+      "nome": "Fígado com Jiló",
+      "descricao": "O clássico petisco acebolado.",
+      "imagem": "https://picsum.photos/id/225/400/300"
+    },
+    {
+      "id": "14",
+      "restauranteId": 5,
+      "nome": "Torresmo de Rolo",
+      "descricao": "Crocante por fora e suculento.",
+      "imagem": "https://picsum.photos/id/493/400/300"
+    },
+    {
+      "id": "15",
+      "restauranteId": 5,
+      "nome": "Cerveja de Garrafa",
+      "descricao": "Sempre trincando de gelada.",
+      "imagem": "https://picsum.photos/id/431/400/300"
+    }
+  ],
+  "detalhesReceitas": [
+    {
+      "id": "1",
+      "receitaId": 101,
+      "passo": 1,
+      "titulo": "Fervendo a massa",
+      "descricao": "Cozinhe o spaghetti em água generosamente salgada.",
+      "imagem": "https://picsum.photos/id/488/400/300"
+    },
+    {
+      "id": "2",
+      "receitaId": 101,
+      "passo": 2,
+      "titulo": "Dourando o Guanciale",
+      "descricao": "Frite em fogo baixo até ficar bem crocante.",
+      "imagem": "https://picsum.photos/id/292/400/300"
+    },
+    {
+      "id": "3",
+      "receitaId": 101,
+      "passo": 3,
+      "titulo": "Emulsão final",
+      "descricao": "Misture as gemas com o pecorino e incorpore com a água do cozimento.",
+      "imagem": "https://picsum.photos/id/431/400/300"
+    },
+    {
+      "id": "4",
+      "receitaId": 102,
+      "passo": 1,
+      "titulo": "Refogando os cogumelos",
+      "descricao": "Utilize shimeji e Paris frescos fatiados com azeite.",
+      "imagem": "https://picsum.photos/id/429/400/300"
+    },
+    {
+      "id": "5",
+      "receitaId": 102,
+      "passo": 2,
+      "titulo": "Adicionando o vinho",
+      "descricao": "Despeje o vinho branco seco e deixe o álcool evaporar.",
+      "imagem": "https://picsum.photos/id/225/400/300"
+    },
+    {
+      "id": "6",
+      "receitaId": 102,
+      "passo": 3,
+      "titulo": "Finalização cremosa",
+      "descricao": "Adicione o caldo vegetal aos poucos, finalizando com manteiga.",
+      "imagem": "https://picsum.photos/id/312/400/300"
+    },
+    {
+      "id": "7",
+      "receitaId": 103,
+      "passo": 1,
+      "titulo": "Massa amanteigada",
+      "descricao": "Misture farinha e manteiga gelada até obter uma farofa úmida.",
+      "imagem": "https://picsum.photos/id/312/400/300"
+    },
+    {
+      "id": "8",
+      "receitaId": 103,
+      "passo": 2,
+      "titulo": "Recheio de maçãs",
+      "descricao": "Cozinhe as fatias de maçã com açúcar mascavo e canela.",
+      "imagem": "https://picsum.photos/id/1080/400/300"
+    },
+    {
+      "id": "9",
+      "receitaId": 103,
+      "passo": 3,
+      "titulo": "Assando ao forno",
+      "descricao": "Monte a torta e leve ao forno médio até dourar a massa.",
+      "imagem": "https://picsum.photos/id/292/400/300"
+    },
+    {
+      "id": "10",
+      "receitaId": 104,
+      "passo": 1,
+      "titulo": "Higienização",
+      "descricao": "Lave bem as folhas de alface romana e seque-as perfeitamente.",
+      "imagem": "https://picsum.photos/id/429/400/300"
+    },
+    {
+      "id": "11",
+      "receitaId": 104,
+      "passo": 2,
+      "titulo": "Preparo do molho",
+      "descricao": "Misture as anchovas, alho amassado, mostarda e azeite.",
+      "imagem": "https://picsum.photos/id/431/400/300"
+    },
+    {
+      "id": "12",
+      "receitaId": 104,
+      "passo": 3,
+      "titulo": "Montagem",
+      "descricao": "Misture o molho à salada e finalize com croutons e parmesão.",
+      "imagem": "https://picsum.photos/id/488/400/300"
+    },
+    {
+      "id": "13",
+      "receitaId": 105,
+      "passo": 1,
+      "titulo": "Mistura seca e líquida",
+      "descricao": "Bata os ingredientes da massa até obter uma mistura homogênea.",
+      "imagem": "https://picsum.photos/id/312/400/300"
+    },
+    {
+      "id": "14",
+      "receitaId": 105,
+      "passo": 2,
+      "titulo": "Chapa quente",
+      "descricao": "Derrama pequenas conchas da massa em frigideira untada.",
+      "imagem": "https://picsum.photos/id/292/400/300"
+    },
+    {
+      "id": "15",
+      "receitaId": 105,
+      "passo": 3,
+      "titulo": "Dourar e servir",
+      "descricao": "Vire quando surgirem bolhas e doure o outro lado. Sirva com mel.",
+      "imagem": "https://picsum.photos/id/493/400/300"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

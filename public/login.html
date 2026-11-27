@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desenvolvimento de Interfaces Web | Login de Usuário</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body class="bg-dark text-white">
+  <div id="login" class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div id="login-box" class="card bg-light text-dark p-4 shadow-sm">
+          <form id="login-form" method="post">
+            <h3 class="text-center text-info mb-4">Login</h3>
+
+            <div class="mb-3">
+              <label for="username" class="form-label text-info">Usuário</label>
+              <input type="text" name="username" id="username" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label text-info">Senha</label>
+              <input type="password" name="password" id="password" class="form-control" required>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#loginModal">
+                Novo usuário
+              </button>
+              <button type="submit" name="submit" class="btn btn-info text-white">
+                Entrar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Cadastro -->
+  <div class="modal fade text-dark" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="loginModalLabel">Novo Usuário</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+
+        <div class="modal-body">
+          <div id="cadastro-box">
+            <form id="cadastro-form" method="post">
+              <div class="mb-3">
+                <label for="txt_login" class="form-label text-info">Usuário</label>
+                <input type="text" name="txt_login" id="txt_login" class="form-control" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="txt_nome" class="form-label text-info">Nome completo</label>
+                <input type="text" name="txt_nome" id="txt_nome" class="form-control" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="txt_email" class="form-label text-info">E-mail</label>
+                <input type="email" name="txt_email" id="txt_email" class="form-control" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="txt_senha" class="form-label text-info">Senha</label>
+                <input type="password" name="txt_senha" id="txt_senha" class="form-control" required>
+              </div>
+
+              <div class="mb-3">
+                <label for="txt_senha2" class="form-label text-info">Confirmação de Senha</label>
+                <input type="password" name="txt_senha2" id="txt_senha2" class="form-control" required>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" id="btn_salvar" class="btn btn-info text-white">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="/public/assets/scripts/login.js"></script>
+  <script>
+    function processaFormLogin(event) {
+      event.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      const resultadoLogin = loginUser(username, password);
+      if (resultadoLogin) {
+        window.location.href = 'index.html';
+      } else {
+        alert('Usuário ou senha incorretos');
+      }
+    }
+
+    async function salvaLogin(event) {
+      event.preventDefault();
+
+      const login = document.getElementById('txt_login').value.trim();
+      const nome = document.getElementById('txt_nome').value.trim();
+      const email = document.getElementById('txt_email').value.trim();
+      const senha = document.getElementById('txt_senha').value;
+      const senha2 = document.getElementById('txt_senha2').value;
+
+      if (!login || !nome || !email || !senha) {
+        alert('Preencha todos os campos.');
+        return;
+      }
+
+      if (senha !== senha2) {
+        alert('As senhas informadas não conferem.');
+        return;
+      }
+
+      const salvou = await addUser(nome, login, senha, email);
+      if (!salvou) {
+        return;
+      }
+
+      alert('Usuário salvo com sucesso. Proceda com o login.');
+      document.getElementById('cadastro-form').reset();
+
+      const modalEl = document.getElementById('loginModal');
+      const modalInstance = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+      modalInstance.hide();
+    }
+
+    document.getElementById('login-form').addEventListener('submit', processaFormLogin);
+    document.getElementById('btn_salvar').addEventListener('click', salvaLogin);
+  </script>
+</body>
+
+</html>
