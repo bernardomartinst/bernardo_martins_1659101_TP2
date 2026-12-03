@@ -69,6 +69,8 @@
                             <div class="tab-pane fade show active" id="tab-restaurante" role="tabpanel">
                                 <h3 class="mb-3 text-secondary">Novo Restaurante</h3>
                                 <form id="form-restaurante">
+                                    <input type="hidden" id="rest-id">
+
                                     <div class="mb-3">
                                         <label for="rest-nome" class="form-label">Nome do Restaurante</label>
                                         <input type="text" class="form-control" id="rest-nome" required>
@@ -88,6 +90,10 @@
                                         <input type="text" class="form-control" id="rest-endereco" required>
                                     </div>
                                     <div class="mb-3">
+                                        <label for="rest-descricao-curta" class="form-label">Descrição curta</label>
+                                        <input type="text" class="form-control" id="rest-descricao-curta" required>
+                                    </div>
+                                    <div class="mb-3">
                                         <label for="rest-descricao" class="form-label">Descrição</label>
                                         <textarea class="form-control" id="rest-descricao" rows="3" required></textarea>
                                     </div>
@@ -96,15 +102,43 @@
                                         <input type="url" class="form-control" id="rest-imagem"
                                             placeholder="https://picsum.photos/id/292/400/300" required>
                                     </div>
-                                    <button type="submit" class="btn btn-primary">Salvar Restaurante</button>
-                                    <a href="index.html" class="btn btn-outline-secondary ms-2">Cancelar</a>
+                                    <div class="mb-3">
+                                        <label for="rest-tags" class="form-label">Tags (separadas por vírgula)</label>
+                                        <input type="text" class="form-control" id="rest-tags"
+                                            placeholder="Petiscos, Boteco, Cerveja">
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="rest-destaque">
+                                        <label class="form-check-label" for="rest-destaque">Item em destaque (aparece no
+                                            carrossel)</label>
+                                    </div>
+                                    <button type="submit" id="rest-btn-salvar" class="btn btn-primary">Salvar
+                                        Restaurante</button>
+                                    <button type="button" class="btn btn-outline-secondary ms-2" data-acao="cancelar"
+                                        data-colecao="restaurantes">Cancelar</button>
                                 </form>
+                                <hr class="my-4">
+                                <h5 class="text-secondary">Restaurantes cadastrados</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>Nome</th>
+                                                <th>Categoria</th>
+                                                <th>Destaque</th>
+                                                <th class="text-end">Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-lista-restaurantes"></tbody>
+                                    </table>
+                                </div>
                             </div>
 
                             <!-- Formulário de Receita -->
                             <div class="tab-pane fade" id="tab-receita" role="tabpanel">
                                 <h3 class="mb-3 text-secondary">Nova Receita</h3>
                                 <form id="form-receita">
+                                    <input type="hidden" id="rec-id">
                                     <div class="mb-3">
                                         <label for="rec-titulo" class="form-label">Título da Receita</label>
                                         <input type="text" class="form-control" id="rec-titulo" required>
@@ -120,17 +154,53 @@
                                             required>
                                     </div>
                                     <div class="mb-3">
-                                        <label for="rec-descricao" class="form-label">Descrição / Resumo</label>
-                                        <textarea class="form-control" id="rec-descricao" rows="3" required></textarea>
+                                        <label for="rec-preco" class="form-label">Custo estimado</label>
+                                        <input type="text" class="form-control" id="rec-preco"
+                                            placeholder="Ex: R$ 35 (Custo estimado)">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="rec-descricao-curta" class="form-label">Descrição curta</label>
+                                        <input type="text" class="form-control" id="rec-descricao-curta" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="rec-descricao-completa" class="form-label">Descrição / Resumo</label>
+                                        <textarea class="form-control" id="rec-descricao-completa" rows="3" required></textarea>
                                     </div>
                                     <div class="mb-3">
                                         <label for="rec-imagem" class="form-label">URL da Imagem (Picsum)</label>
                                         <input type="url" class="form-control" id="rec-imagem"
                                             placeholder="https://picsum.photos/id/488/400/300" required>
                                     </div>
-                                    <button type="submit" class="btn btn-primary">Salvar Receita</button>
-                                    <a href="index.html" class="btn btn-outline-secondary ms-2">Cancelar</a>
+                                    <div class="mb-3">
+                                        <label for="rec-tags" class="form-label">Tags (separadas por vírgula)</label>
+                                        <input type="text" class="form-control" id="rec-tags"
+                                            placeholder="Petiscos, Boteco, Cerveja">
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" id="rec-destaque">
+                                        <label class="form-check-label" for="rec-destaque">Item em destaque (aparece no
+                                            carrossel)</label>
+                                    </div>
+                                    <button type="submit" id="rec-btn-salvar" class="btn btn-primary">Salvar
+                                        Receita</button>
+                                    <button type="button" class="btn btn-outline-secondary ms-2" data-acao="cancelar"
+                                        data-colecao="receitas">Cancelar</button>
                                 </form>
+                                <hr class="my-4">
+                                <h5 class="text-secondary">Receitas cadastradas</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-hover align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>Nome</th>
+                                                <th>Categoria</th>
+                                                <th>Destaque</th>
+                                                <th class="text-end">Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-lista-receitas"></tbody>
+                                    </table>
+                                </div>
                             </div>
 
                         </div>
