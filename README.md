@@ -6,13 +6,6 @@ Matricula: 1659101
 Proposta de projeto escolhida: Um site para registrar opções gastronômicas.
 Breve descrição sobre seu projeto: Catálogo gastronômico para guardar as receitas que você quer fazer e os restaurantes que quer conhecer, com destaques, favoritos, busca e gráficos para acompanhar.
 
-Tecnologias
-HTML, CSS e JavaScript
-Bootstrap 5 (layout, carrossel, cards e modal)
-Chart.js (gráficos)
-Font Awesome (ícones)
-JSON Server 0.17.4 (API REST a partir do arquivo db/db.json)
-
 ## Tecnologias
  
 - HTML, CSS e JavaScript (sem frameworks)
