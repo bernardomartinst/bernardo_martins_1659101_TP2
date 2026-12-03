@@ -40,7 +40,7 @@
         "Boteco"
       ],
       "destaque": true,
-      "imagem": "/public/assets/imagens/pipa.jpeg",
+      "imagem": "assets/imagens/pipa.jpeg",
       "endereco": "Rua Teixeira de Freitas, 123 - Santo Antônio, Belo Horizonte - MG"
     },
     {
@@ -57,7 +57,7 @@
         "Prado"
       ],
       "destaque": true,
-      "imagem": "/public/assets/imagens/sal15.jpeg",
+      "imagem": "assets/imagens/sal15.jpeg",
       "endereco": "Rua da Paz, 456 - Prado, Belo Horizonte - MG"
     },
     {
