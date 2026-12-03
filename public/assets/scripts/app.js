@@ -130,11 +130,18 @@ async function carregarCarrosselDestaques() {
     }
 }
 
-const CHAVE_FAVORITOS = 'favoritos';
+function chaveFavoritos() {
+    try {
+        const u = JSON.parse(sessionStorage.getItem('usuarioCorrente'));
+        return `favoritos_${u && u.id ? u.id : 'anonimo'}`;
+    } catch (_) {
+        return 'favoritos_anonimo';
+    }
+}
 
 function getFavoritos() {
     try {
-        return JSON.parse(localStorage.getItem(CHAVE_FAVORITOS)) || [];
+        return JSON.parse(localStorage.getItem(chaveFavoritos())) || [];
     } catch {
         return [];
     }
@@ -150,18 +157,23 @@ function toggleFavorito(tipo, id) {
 
     if (isFavorito(tipo, id)) {
         favoritos = favoritos.filter(f => !(f.tipo === tipo && String(f.id) === String(id)));
-        localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(favoritos));
+        localStorage.setItem(chaveFavoritos(), JSON.stringify(favoritos));
         return false;
     }
 
     favoritos.push({ tipo, id: String(id) });
-    localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(favoritos));
+    localStorage.setItem(chaveFavoritos(), JSON.stringify(favoritos));
     return true;
 }
 
 document.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn-favorito');
     if (!btn) return;
+
+    if (!isLogado()) {
+    window.location.href = 'login.html';
+    return;
+}
 
     const ativo = toggleFavorito(btn.dataset.tipo, btn.dataset.id);
 
@@ -223,10 +235,68 @@ async function initPaginaRestaurantes() {
     renderCards(restaurantes, 'pagina-restaurantes', 'restaurantes');
 }
 
+function normalizar(texto) {
+    return String(texto || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+}
+
+// Todas as palavras digitadas precisam aparecer em algum campo do item
+function itemCombina(item, palavras) {
+    const texto = normalizar([
+        item.titulo, item.nome, item.categoria, item.tipo,
+        item.descricaoCurta, item.descricao, item.descricaoCompleta,
+        item.endereco, ...(item.tags || [])
+    ].join(' '));
+
+    return palavras.every(p => texto.includes(p));
+}
+
+async function initBusca() {
+    const container = document.getElementById('resultado-busca');
+    if (!container) return;
+
+    const q = (new URLSearchParams(window.location.search).get('q') || '').trim();
+    const titulo = document.getElementById('titulo-busca');
+
+    // Mantém o termo digitado no campo do header
+    const campo = document.querySelector('input[name="q"]');
+    if (campo) campo.value = q;
+
+    if (!q) {
+        container.innerHTML = `<p class="text-white">Digite algo para buscar.</p>`;
+        return;
+    }
+
+    const palavras = normalizar(q).split(/\s+/).filter(Boolean);
+
+    const [receitas, restaurantes] = await Promise.all([
+        fetchItems('receitas'),
+        fetchItems('restaurantes')
+    ]);
+
+    const resultados = [
+        ...receitas.filter(r => itemCombina(r, palavras)).map(item => ({ item, colecao: 'receitas' })),
+        ...restaurantes.filter(r => itemCombina(r, palavras)).map(item => ({ item, colecao: 'restaurantes' }))
+    ];
+
+    titulo.textContent = `Resultados para "${q}" (${resultados.length})`;
+    container.innerHTML = '';
+
+    if (resultados.length === 0) {
+        container.innerHTML = `<p class="text-white">Nenhum item encontrado.</p>`;
+        return;
+    }
+
+    resultados.forEach(({ item, colecao }) => container.appendChild(createCard(item, colecao)));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initHome();
     carregarCarrosselDestaques();
     initFavoritos();
     initPaginaReceitas();
     initPaginaRestaurantes();
+    initBusca();
 });

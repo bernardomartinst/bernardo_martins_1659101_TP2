@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Meu Caderno - Sabores Pessoais</title>
+    <script src="https://kit.fontawesome.com/7493f3a611.js" crossorigin="anonymous"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/public/assets/css/style.css">
+
+</head>
+
+<body>
+    <header>
+        <h1>Catálogo</h1>
+        <nav class="caixa-principal">
+            <ul class="horizontal">
+                <li>
+                    <form action="busca.html" method="get" role="search" class="d-flex align-items-center gap-2 m-0">
+                        <input type="search" name="q" placeholder="Buscar receitas, restaurantes, tags..."
+                            style="width: 225px; height: 10px; padding: 8px;" required>
+                        <button type="submit">Buscar</button>
+                    </form>
+                </li>
+                <li><a href="index.html">Inicio</a></li>
+                <li id="item-auth"></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="caixa-principal">
+
+        <div class="container-fluid">
+
+            <div class="row">
+
+                <input type="checkbox" id="menuToggle">
+                <label for="menuToggle" class="menu-icon">
+                    <i class="fa-solid fa-bars"></i>
+                </label>
+                <aside class="col-md-3 col-lg-2 p-3">
+                    <div class="caixa-menu">
+                        <ul>
+                            <li id="menu-adicionar" class="d-none"><a href="adicionar.html">Adicionar+</a></li>
+                            <li><a href="index.html">Quero fazer</a></li>
+                            <li><a href="minhas-receitas.html">Minhas Receitas</a></li>
+                            <li><a href="restaurantes.html">Restaurantes</a></li>
+                            <li><a href="dashboard.html">Status</a></li>
+                            <li><a href="favoritos.html">Favoritos</a></li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <main class="col-md-9 col-lg-10 ms-sm-auto px-4 py-3">
+                    <section class="mb-5">
+                        <h2 class="my-4 text-white" id="titulo-busca">Resultados da busca</h2>
+                        <div id="resultado-busca" class="row row-cols-1 row-cols-md-3 g-4"></div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+
+
+    <footer class="footer">
+        <div class="col-12 col-md-7 order-md-2">
+            <h3 class="h5">Sobre o site</h3>
+            <p>Meu Caderno - Sabores Pessoais é um catálogo gastronômico para guardar as receitas que você quer fazer e
+                os restaurantes que quer conhecer, com destaques, favoritos e gráficos para acompanhar tudo em um só
+                lugar.</p>
+        </div>
+        <div class="col-12 col-md-5 order-md-1">
+            <h3 class="h5">Autoria</h3>
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="/public/assets/imagens/autor.png" alt="Foto do autor"
+                    class="rounded-circle border border-3 border-info flex-shrink-0"
+                    style="width: 96px; height: 96px; object-fit: cover;">
+                <div>
+                    <p class="mb-1 fw-bold fs-5">Bernardo Martins Takahashi Arruda</p>
+                    <dl class="row mb-0 small">
+                        <dt class="col-4">Curso</dt>
+                        <dd class="col-8 mb-0">Ciência da Computação</dd>
+                        <dt class="col-4">Turma</dt>
+                        <dd class="col-8 mb-0">Turma 01 - 2026.2</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <p class="small mb-3">
+                Estudante da PUC Minas, muito interessado em tecnologia e boa comida. Criei esta aplicação web para fins
+                acadêmicos, com o objetivo de incrementar minhas habilidades em desenvolvimento web e também
+                para organizar minhas receitas e os lugares que quero conhecer em Belo Horizonte.
+            </p>
+
+            <p class="mb-1 fw-semibold">Redes sociais</p>
+            <div class="d-flex gap-3 fs-4">
+                <a href="https://github.com/bernardomartinst" target="_blank" rel="noopener noreferrer"
+                    aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/bernardo-martins-996a0a419?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                    target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
+                        class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="/public/assets/scripts/login.js"></script>
+    <script>
+        if (!isLogado()) window.location.href = 'login.html';
+    </script>
+    <script src="/public/assets/scripts/app.js"></script>
+</body>
+
+</html>
