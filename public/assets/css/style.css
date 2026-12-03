@@ -182,7 +182,9 @@ aside{
     margin-top: 20px;
     background-color: white;
     width: 180px;
-    height: 540px;
+    height: auto;
+    padding-bottom: 30px;
+    padding-top: 30px;
     border-radius: 8px;
     border: 10px solid lightblue;
 

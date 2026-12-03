@@ -1,6 +1,6 @@
 async function carregarDetalhesPagina() {
     const containerGerais = document.getElementById('detalhes-gerais');
-    const containerVinculados = document.getElementById('lista-vinculados'); 
+    const containerVinculados = document.getElementById('lista-vinculados');
 
     if (!containerGerais) return;
 
@@ -16,7 +16,7 @@ async function carregarDetalhesPagina() {
     try {
         let colecaoPrincipal = tipo === 'restaurante' ? 'restaurantes' : 'receitas';
         let response = await fetch(`http://localhost:3000/${colecaoPrincipal}/${id}`);
-        
+
         if (!response.ok) {
             colecaoPrincipal = colecaoPrincipal === 'restaurantes' ? 'receitas' : 'restaurantes';
             tipo = colecaoPrincipal === 'restaurantes' ? 'receita' : 'restaurante';
@@ -29,6 +29,8 @@ async function carregarDetalhesPagina() {
         }
 
         const item = await response.json();
+        const tipoItem = colecaoPrincipal === 'restaurantes' ? 'restaurante' : 'receita';
+        const favorito = isFavorito(tipoItem, item.id);
 
         let tagsHtml = '';
         if (item.tags && Array.isArray(item.tags)) {
@@ -46,7 +48,16 @@ async function carregarDetalhesPagina() {
             </div>
             <div class="col-md-7">
                 <span class="badge bg-primary mb-2">${categoriaItem}</span>
-                <h2>${nomeItem}</h2>
+
+                <div class="d-flex align-items-center gap-3">
+                    <h2 class="mb-0">${nomeItem}</h2>
+                    <button type="button"
+                            class="btn btn-light rounded-circle btn-favorito fs-4 ${favorito ? 'text-danger' : ''}"
+                            data-id="${item.id}" data-tipo="${tipoItem}"
+                            aria-label="Favoritar" aria-pressed="${favorito}">
+                        ${favorito ? '♥' : '♡'}
+                    </button>
+                </div>
                 <p class="text-success fs-5 fw-bold">${item.preco || ''}</p>
                 ${item.endereco ? `<p class="text-muted"><strong>Endereço:</strong> ${item.endereco}</p>` : ''}
                 

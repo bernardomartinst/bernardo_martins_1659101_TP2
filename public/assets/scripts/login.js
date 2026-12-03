@@ -60,7 +60,8 @@ function loginUser(login, senha) {
       id: usuario.id,
       login: usuario.login,
       email: usuario.email,
-      nome: usuario.nome
+      nome: usuario.nome,
+      admin: usuario.admin === true
     };
     sessionStorage.setItem('usuarioCorrente', JSON.stringify(usuarioCorrente));
     return true;
@@ -81,7 +82,8 @@ async function addUser(nome, login, senha, email) {
     login,
     senha,
     nome,
-    email
+    email,
+    admin: false
   };
 
   try {
@@ -117,9 +119,11 @@ function atualizarMenu() {
   const logado = isLogado();
   const itemAuth = document.getElementById('item-auth');
   const itemFav = document.getElementById('menu-favoritos');
+  const itemAdd = document.getElementById('menu-adicionar');
 
   // Favoritos só aparece para usuário logado
   if (itemFav) itemFav.classList.toggle('d-none', !logado);
+  if (itemAdd) itemAdd.classList.toggle('d-none', !isAdmin());
 
   // Login <-> Logout
   if (itemAuth) {
@@ -134,6 +138,15 @@ function atualizarMenu() {
         logoutUser();
       });
     }
+  }
+}
+
+function isAdmin() {
+  try {
+    const u = JSON.parse(sessionStorage.getItem('usuarioCorrente'));
+    return !!(u && u.admin === true);
+  } catch (_) {
+    return false;
   }
 }
 
