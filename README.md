@@ -34,8 +34,6 @@ npm start
  
 3. Abra o front-end a partir da **raiz do projeto**, por exemplo com a extensão *Live Server* do VS Code, abrindo o arquivo `public/index.html`.
  
-> Os arquivos HTML referenciam CSS e scripts com caminhos como `/public/assets/...`, por isso o site deve ser servido a partir da raiz do projeto.
->
 > O terminal do JSON Server precisa continuar aberto. Sem ele, os itens não carregam e o login não funciona.
  
 ---
