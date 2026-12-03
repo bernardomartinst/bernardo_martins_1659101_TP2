@@ -14,10 +14,19 @@ function createCard(item, colecao) {
     col.className = 'col';
 
     const tipoItem = colecao === 'restaurantes' ? 'restaurante' : 'receita';
+    const favorito = isFavorito(tipoItem, item.id);
 
     col.innerHTML = `
         <div class="card h-100 shadow-sm">
-            <img src="${item.imagem || item.imagemPrincipal}" class="card-img-top" alt="${item.titulo || item.nome}" style="height: 200px; object-fit: cover;">
+            <div class="position-relative">
+                <button type="button"
+                        class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 btn-favorito ${favorito ? 'text-danger' : ''}"
+                        data-id="${item.id}" data-tipo="${tipoItem}"
+                        aria-label="Favoritar" aria-pressed="${favorito}">
+                    ${favorito ? '♥' : '♡'}
+                </button>
+                <img src="${item.imagem || item.imagemPrincipal}" class="card-img-top" alt="${item.titulo || item.nome}" style="height: 200px; object-fit: cover;">
+            </div>
             <div class="card-body d-flex flex-column">
                 <span class="badge bg-secondary mb-2 align-self-start">${item.categoria || item.tipo}</span>
                 <h5 class="card-title">${item.titulo || item.nome}</h5>
@@ -120,8 +129,103 @@ async function carregarCarrosselDestaques() {
     }
 }
 
+const CHAVE_FAVORITOS = 'favoritos';
+
+function getFavoritos() {
+    try {
+        return JSON.parse(localStorage.getItem(CHAVE_FAVORITOS)) || [];
+    } catch {
+        return [];
+    }
+}
+
+function isFavorito(tipo, id) {
+    return getFavoritos().some(f => f.tipo === tipo && String(f.id) === String(id));
+}
+
+// Retorna true se virou favorito, false se foi removido
+function toggleFavorito(tipo, id) {
+    let favoritos = getFavoritos();
+
+    if (isFavorito(tipo, id)) {
+        favoritos = favoritos.filter(f => !(f.tipo === tipo && String(f.id) === String(id)));
+        localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(favoritos));
+        return false;
+    }
+
+    favoritos.push({ tipo, id: String(id) });
+    localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify(favoritos));
+    return true;
+}
+
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-favorito');
+    if (!btn) return;
+
+    const ativo = toggleFavorito(btn.dataset.tipo, btn.dataset.id);
+
+    btn.textContent = ativo ? '♥' : '♡';
+    btn.classList.toggle('text-danger', ativo);
+    btn.setAttribute('aria-pressed', ativo);
+
+    if (!ativo && document.getElementById('lista-favoritos')) {
+        btn.closest('.col').remove();
+
+        const container = document.getElementById('lista-favoritos');
+        if (container.children.length === 0) {
+            container.innerHTML = `<p class="text-muted">Você ainda não favoritou nada.</p>`;
+        }
+    }
+})
+
+async function initFavoritos() {
+    const container = document.getElementById('lista-favoritos');
+    if (!container) return;
+
+    const [restaurantes, receitas] = await Promise.all([
+        fetchItems('restaurantes'),
+        fetchItems('receitas')
+    ]);
+
+    container.innerHTML = '';
+
+    const itens = [
+        ...restaurantes
+            .filter(r => isFavorito('restaurante', r.id))
+            .map(r => ({ item: r, colecao: 'restaurantes' })),
+        ...receitas
+            .filter(r => isFavorito('receita', r.id))
+            .map(r => ({ item: r, colecao: 'receitas' }))
+    ];
+
+    if (itens.length === 0) {
+        container.innerHTML = `<p class="text-muted">Você ainda não favoritou nada.</p>`;
+        return;
+    }
+
+    itens.forEach(({ item, colecao }) => container.appendChild(createCard(item, colecao)));
+}
+
+async function initPaginaReceitas() {
+    const container = document.getElementById('pagina-receitas');
+    if (!container) return;
+
+    const receitas = await fetchItems('receitas');
+    renderCards(receitas, 'pagina-receitas', 'receitas');
+}
+
+async function initPaginaRestaurantes() {
+    const container = document.getElementById('pagina-restaurantes');
+    if (!container) return;
+
+    const restaurantes = await fetchItems('restaurantes');
+    renderCards(restaurantes, 'pagina-restaurantes', 'restaurantes');
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     initHome();
     carregarCarrosselDestaques();
+    initFavoritos();
+    initPaginaReceitas();
+    initPaginaRestaurantes();
 });
