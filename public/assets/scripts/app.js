@@ -1,3 +1,4 @@
+
 async function fetchItems(colecao) {
     try {
         const response = await fetch(`http://localhost:3000/${colecao}`); // ou fetch se preferir
