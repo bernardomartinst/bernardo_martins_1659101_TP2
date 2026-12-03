@@ -72,7 +72,7 @@ function loginUser(login, senha) {
 function logoutUser() {
   usuarioCorrente = {};
   sessionStorage.removeItem('usuarioCorrente');
-  window.location.href = LOGIN_URL;
+  window.location.href = 'index.html';  
 }
 
 async function addUser(nome, login, senha, email) {
@@ -104,5 +104,39 @@ async function addUser(nome, login, senha, email) {
     return false;
   }
 }
+function isLogado() {
+  try {
+    const u = JSON.parse(sessionStorage.getItem('usuarioCorrente'));
+    return !!(u && u.id);
+  } catch (_) {
+    return false;
+  }
+}
+
+function atualizarMenu() {
+  const logado = isLogado();
+  const itemAuth = document.getElementById('item-auth');
+  const itemFav = document.getElementById('menu-favoritos');
+
+  // Favoritos só aparece para usuário logado
+  if (itemFav) itemFav.classList.toggle('d-none', !logado);
+
+  // Login <-> Logout
+  if (itemAuth) {
+    itemAuth.innerHTML = logado
+      ? '<a href="#" id="btn-logout">Logout</a>'
+      : '<a href="login.html">Login</a>';
+
+    const btnLogout = document.getElementById('btn-logout');
+    if (btnLogout) {
+      btnLogout.addEventListener('click', (e) => {
+        e.preventDefault();
+        logoutUser();
+      });
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', atualizarMenu);
 
 initLoginApp();
